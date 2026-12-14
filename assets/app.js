@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded',function(){
  var em=(window.BIXMD_CONFIG||{}).contactEmail||'';
  document.querySelectorAll('[data-contact-email]').forEach(function(el){
    if(em){el.innerHTML='<a href="mailto:'+em+'">'+em+'</a>';}
-   else{el.textContent='Email routing is being verified — use the inquiry checklist below and check back shortly.';}
+   else{el.textContent='A domain email address is being verified — please use the phone or Gmail address on this page.';}
  });
  // install prompt
  var deferred=null,bar=document.getElementById('install-bar'),btn=document.getElementById('install-btn');

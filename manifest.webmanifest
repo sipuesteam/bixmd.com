@@ -1,7 +1,7 @@
 {
- "name": "BixMD \u2014 Denial Management Tools",
+ "name": "BixMD \u2014 Medical Billing & Consulting Services",
  "short_name": "BixMD",
- "description": "Denial loss calculator, partner vetting scorecard and appeal triage for physician practices.",
+ "description": "Medical billing and consulting for independent Florida practices: denial diagnostic, denial management, billing, plus free denial tools.",
  "start_url": "/index.html",
  "scope": "/",
  "display": "standalone",
