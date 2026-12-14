@@ -1,0 +1,15 @@
+# BixMD
+
+Denial-management research, tools and consulting inquiry for physician practices. Owner of record: Cristian Vergara.
+
+## Research
+- [Partner checklist](https://bixmd.com/vet-denial-management-partner.html)
+- [Denial crisis by the numbers](https://bixmd.com/claim-denial-crisis-by-the-numbers.html)
+- [Why denials are never appealed](https://bixmd.com/why-denials-never-appealed.html)
+
+## Tools
+- [Denial Loss Calculator](https://bixmd.com/denial-loss-calculator.html)
+- [Partner Vetting Scorecard](https://bixmd.com/partner-vetting-scorecard.html)
+- [Appeal Triage](https://bixmd.com/appeal-triage.html)
+
+Statistics cite primary sources with populations (Experian Health 2026, KFF 2023, Premier 2022/2023). Not a law firm; not medical advice; no PHI accepted.

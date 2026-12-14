@@ -1,0 +1,51 @@
+{
+ "name": "BixMD \u2014 Denial Management Tools",
+ "short_name": "BixMD",
+ "description": "Denial loss calculator, partner vetting scorecard and appeal triage for physician practices.",
+ "start_url": "/index.html",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#06182b",
+ "theme_color": "#06182b",
+ "icons": [
+  {
+   "src": "/assets/img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/img/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "/assets/img/screenshot-mobile.png",
+   "sizes": "540x960",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "BixMD tools (illustration)"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Denial Loss Calculator",
+   "url": "/denial-loss-calculator.html"
+  },
+  {
+   "name": "Partner Scorecard",
+   "url": "/partner-vetting-scorecard.html"
+  },
+  {
+   "name": "Appeal Triage",
+   "url": "/appeal-triage.html"
+  }
+ ]
+}

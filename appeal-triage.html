@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appeal Triage: resubmit vs clinical appeal | BixMD</title>
+<meta name="description" content="Five questions route each denial type to corrected resubmission, clinical appeal, coverage-policy appeal or policy write-off.">
+<link rel="canonical" href="https://bixmd.com/appeal-triage.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BixMD">
+<meta property="og:title" content="Appeal Triage: resubmit vs clinical appeal | BixMD">
+<meta property="og:description" content="Five questions route each denial type to corrected resubmission, clinical appeal, coverage-policy appeal or policy write-off.">
+<meta property="og:url" content="https://bixmd.com/appeal-triage.html">
+<meta property="og:image" content="https://bixmd.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06182b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/styles.css?v=1">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/index.html"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a3a4d"/><stop offset="1" stop-color="#0a7d74"/></linearGradient></defs><rect width="48" height="48" rx="11" fill="url(#lg)"/><path d="M8 26h9l3.5-9 5 16 3.5-7H40" fill="none" stroke="#5eead4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>BixMD<small>DENIAL MANAGEMENT, BY THE NUMBERS</small></span></a>
+<button class="iconbtn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
+<nav id="main-nav" aria-label="Main"><a href="/index.html">Home</a><a href="/research.html">Research</a><a href="/tools.html">Tools</a><a href="/services.html">Services</a><a href="/faq.html">FAQ</a><a href="/about.html">Transparency</a><a href="/contact.html">Contact</a></nav>
+<button class="iconbtn theme-btn" id="theme-btn" aria-label="Toggle light/dark theme">◐</button>
+</div></header>
+
+<main id="main">
+<section><div class="wrap"><article>
+<p class="eyebrow">Tool</p><h1>Appeal Triage</h1>
+<p class="lead">Not every denial deserves the same response. Answer five questions about
+a denial <em>type</em> (never a specific patient) to route it to corrected resubmission,
+clinical appeal, coverage-policy appeal, or policy write-off.</p>
+<div class="callout"><strong>Do not enter patient information (PHI).</strong> This tool
+asks only about denial categories and runs entirely in your browser.</div>
+<form id="triage"><fieldset><legend>Is the claim still inside the payer timely-filing / appeal deadline?</legend><div class="radio-row"><label><input type="radio" name="q-timely" value="yes"> Yes, inside deadline</label><label><input type="radio" name="q-timely" value="no"> No / deadline passed</label></div></fieldset><fieldset><legend>Was the denial caused by a fixable error — demographics, eligibility, coding, modifier, duplicate?</legend><div class="radio-row"><label><input type="radio" name="q-fixable" value="yes"> Yes, fixable error</label><label><input type="radio" name="q-fixable" value="no"> No</label></div></fieldset><fieldset><legend>Is it a medical-necessity or clinical-documentation denial?</legend><div class="radio-row"><label><input type="radio" name="q-clinical" value="yes"> Yes, clinical</label><label><input type="radio" name="q-clinical" value="no"> No</label></div></fieldset><fieldset><legend>Is it a coverage denial — “services not covered”, authorization, or payer-policy based?</legend><div class="radio-row"><label><input type="radio" name="q-coverage" value="yes"> Yes, coverage/policy</label><label><input type="radio" name="q-coverage" value="no"> No</label></div></fieldset><fieldset><legend>Is the claim value high enough to justify staff appeal time?</legend><div class="radio-row"><label><input type="radio" name="q-value" value="yes"> Yes</label><label><input type="radio" name="q-value" value="no"> No, low value</label></div></fieldset></form>
+<div class="result" aria-live="polite">
+<p class="big" id="t-path">Answer the five questions</p>
+<p id="t-why">Your recommended path and rationale will appear here.</p>
+</div>
+<p>Why this matters: <a href="/why-denials-never-appealed.html">why most denials are never
+appealed — and what that costs you</a>.</p>
+</article></div></section>
+<script>
+(function(){
+function val(k){var el=document.querySelector('input[name="q-'+k+'"]:checked');return el?el.value:null;}
+function run(){
+ var t=val('timely'),f=val('fixable'),c=val('clinical'),cov=val('coverage'),v=val('value');
+ var path,why;
+ if([t,f,c,cov,v].indexOf(null)>=0){path='Answer the five questions';why='Your recommended path and rationale will appear here.';}
+ else if(t==='no'){path='Check timely-filing / appeal deadline first';why='If the payer deadline has passed, most paths close. Confirm the deadline and any good-cause exception before spending staff time.';}
+ else if(f==='yes'){path='Correct and resubmit';why='Demographic, eligibility, coding or modifier errors are fixed fastest by corrected-claim resubmission — no clinical appeal needed.';}
+ else if(c==='yes'){path='Clinical appeal';why='Medical-necessity and documentation denials need records, clinical rationale and often physician involvement. This is where systematic appeals recover revenue competitors abandon.';}
+ else if(cov==='yes'){path='Coverage-policy appeal / peer-to-peer';why='"Services not covered" denials turn on payer policy, prior authorization and contract terms. Appeal with policy citations; track the pattern for contracting.';}
+ else if(v==='no'){path='Batch or write off by policy';why='Low-value, non-fixable denials should follow a written small-balance policy so staff time goes to recoverable claims.';}
+ else{path='Appeal with documentation packet';why='Assemble the denial notice, records and payer policy, and appeal within deadline; log the reason category for root-cause tracking.';}
+ document.getElementById('t-path').textContent=path;
+ document.getElementById('t-why').textContent=why;
+}
+document.getElementById('triage').addEventListener('change',run);
+run();
+})();
+</script></main>
+<div class="install-bar" id="install-bar"><div class="wrap">
+<strong>Install BixMD</strong> — keep the calculator, scorecard and triage tools on your home screen.
+<button class="btn" id="install-btn" type="button">Install app</button>
+<span class="fine">Tools run entirely on your device.</span></div></div>
+<div class="wrap"><p class="note" id="update-note" hidden>A newer version of BixMD is ready — refresh when convenient. Nothing you typed is stored or sent.</p></div>
+<footer class="site"><div class="wrap">
+<div class="foot-grid">
+<div><h3>BixMD</h3><p>Denial-management research, tools and consulting inquiry for physician practices. Owner of record: Cristian Vergara.</p>
+<p class="fine">Not a law firm. Not medical advice. Not billing software. No outcome guarantees.</p></div>
+<div><h3>Research</h3><ul>
+<li><a href="/vet-denial-management-partner.html">Vet a denial-management partner</a></li>
+<li><a href="/claim-denial-crisis-by-the-numbers.html">The claim denial crisis by the numbers</a></li>
+<li><a href="/why-denials-never-appealed.html">Why most denials are never appealed</a></li></ul></div>
+<div><h3>Tools</h3><ul>
+<li><a href="/denial-loss-calculator.html">Denial Loss Calculator</a></li>
+<li><a href="/partner-vetting-scorecard.html">Partner Vetting Scorecard</a></li>
+<li><a href="/appeal-triage.html">Appeal Triage</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="/about.html">About &amp; transparency</a></li>
+<li><a href="/contact.html">Contact</a></li>
+<li><a href="/privacy.html">Privacy</a></li>
+<li><a href="/terms.html">Terms &amp; disclaimer</a></li>
+<li><a href="/accessibility.html">Accessibility</a></li></ul></div>
+</div>
+<p class="fine">© 2026 BixMD · Cristian Vergara · Statistics cite their sources and populations on each page. Illustrative models are labelled as such.</p>
+</div></footer>
+<script src="/assets/config.js?v=1"></script>
+<script src="/assets/app.js?v=1"></script>
+</body>
+</html>
