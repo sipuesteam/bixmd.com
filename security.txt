@@ -1,3 +1,4 @@
+Contact: mailto:domain@bixmd.com
 Contact: https://bixmd.com/contact.html
 Expires: 2027-12-13T00:00:00Z
 Canonical: https://bixmd.com/security.txt

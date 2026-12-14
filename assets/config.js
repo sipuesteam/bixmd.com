@@ -1,1 +1,1 @@
-window.BIXMD_CONFIG = {"contactEmail": ""};
+window.BIXMD_CONFIG = {"contactEmail": "domain@bixmd.com"};
